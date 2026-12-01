@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "うちの冷蔵庫",
+  "short_name": "うちの冷蔵庫",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#216747",
+  "icons": [
+    {
+      "src": "./icon-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
