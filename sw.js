@@ -1,4 +1,4 @@
-const CACHE="uchino-reizouko-v18-pilot";
+const CACHE="uchino-reizouko-v19-pilot";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","./index.html","./manifest.webmanifest","./icon-192.webp","./icon-512.webp"])).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("uchino-reizouko-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==self.location.origin)return;if(u.searchParams.has("version_check")){e.respondWith(fetch(e.request,{cache:"no-store"}));return}e.respondWith((async()=>{const nav=e.request.mode==="navigate";try{const r=await fetch(e.request,{cache:nav?"no-cache":"default"});if(r.ok){try{const c=await caches.open(CACHE);await c.put(e.request,r.clone())}catch{}}return r}catch{const cached=await caches.match(e.request);if(cached)return cached;if(nav){const fallback=await caches.match("./index.html");if(fallback)return fallback}return Response.error()}})())});
