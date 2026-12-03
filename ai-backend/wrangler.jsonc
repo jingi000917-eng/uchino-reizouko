@@ -1,0 +1,26 @@
+{
+  "name": "uchino-reizouko-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "vars": {
+    "ENABLED": "no",
+    "DAILY_TOTAL": "20",
+    "DAILY_PERSON": "10"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "QUOTA",
+        "class_name": "Quota"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Quota"
+      ]
+    }
+  ]
+}
